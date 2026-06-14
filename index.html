@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Avaliação comportamental DISC com 24 grupos de palavras."
+    />
+    <title>Avaliação DISC | Taveira</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-accent page-accent--one" aria-hidden="true"></div>
+    <div class="page-accent page-accent--two" aria-hidden="true"></div>
+    <main class="app-shell">
+      <section id="intro-screen" class="screen screen--active" aria-labelledby="intro-title">
+        <header class="brand-lockup" aria-label="Taveira Treinamento e Desenvolvimento">
+          <img
+            class="brand-logo"
+            src="assets/logo-taveira.png"
+            alt="Taveira Treinamento e Desenvolvimento"
+          />
+        </header>
+        <div class="assessment-badge">
+          <span>Mapeamento Comportamental</span>
+        </div>
+        <h1 id="intro-title">Avaliação DISC</h1>
+        <p class="lead">
+          Descubra seu perfil natural e como você tem se adaptado ao contexto atual.
+          São duas etapas de 24 grupos de palavras.
+        </p>
+
+        <form id="intro-form" class="intro-form">
+          <label for="name">Seu nome <span aria-hidden="true">*</span></label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Nome completo"
+            autocomplete="name"
+            required
+          />
+
+          <label for="role">Cargo / Vaga</label>
+          <input
+            id="role"
+            name="role"
+            type="text"
+            placeholder="Ex: Coordenador de Vendas"
+            autocomplete="organization-title"
+          />
+
+          <p class="instructions">
+            <strong>Como responder:</strong> Na primeira etapa, considere como você
+            age naturalmente. Na segunda, considere como percebe que precisa agir
+            atualmente. Em cada grupo, escolha a palavra <strong>MAIS</strong> e a
+            <strong>MENOS</strong> parecida com você.
+          </p>
+
+          <label class="consent-field">
+            <input id="data-consent" name="dataConsent" type="checkbox" required />
+            <span>
+              Autorizo o envio do meu nome, cargo e respostas desta avaliação para
+              Taveira Treinamento e Desenvolvimento.
+            </span>
+          </label>
+
+          <button class="primary-button" type="submit">Iniciar avaliação</button>
+        </form>
+      </section>
+
+      <section id="quiz-screen" class="screen" aria-labelledby="quiz-title">
+        <div class="mini-brand" aria-hidden="true">
+          <span class="mini-brand__mark">t</span>
+          <span>taveira</span>
+        </div>
+        <div id="phase-badge" class="phase-badge">Etapa 1 · Perfil natural</div>
+        <header class="quiz-header">
+          <button id="back-button" class="icon-button" type="button" aria-label="Voltar">
+            ←
+          </button>
+          <div class="quiz-heading">
+            <span id="progress-label">Grupo 1 de 24</span>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+          </div>
+        </header>
+
+        <h1 id="quiz-title">Qual palavra mais combina com você?</h1>
+        <p class="quiz-help">Marque uma opção em cada coluna.</p>
+
+        <div class="choice-headings" aria-hidden="true">
+          <span>Palavra</span>
+          <span>MAIS</span>
+          <span>MENOS</span>
+        </div>
+
+        <form id="question-form">
+          <fieldset id="word-options" class="word-options">
+            <legend class="sr-only">Escolha a palavra mais e menos parecida com você</legend>
+          </fieldset>
+          <p id="question-error" class="error-message" role="alert"></p>
+          <button class="primary-button" type="submit">Continuar</button>
+        </form>
+      </section>
+
+      <section id="result-screen" class="screen" aria-labelledby="result-title">
+        <header class="brand-lockup brand-lockup--result" aria-label="Taveira Treinamento e Desenvolvimento">
+          <img
+            class="brand-logo"
+            src="assets/logo-taveira.png"
+            alt="Taveira Treinamento e Desenvolvimento"
+          />
+        </header>
+        <p class="eyebrow">Avaliação concluída</p>
+        <h1 id="result-title">Seu perfil DISC</h1>
+        <p id="result-summary" class="lead"></p>
+
+        <section class="comparison-panel" aria-labelledby="comparison-title">
+          <div class="chart-heading">
+            <span class="report-kicker">Natural x adaptado</span>
+            <h2 id="comparison-title">Comparativo dos perfis</h2>
+            <div class="chart-legend">
+              <span><i class="legend-dot legend-dot--natural"></i>Natural</span>
+              <span><i class="legend-dot legend-dot--adapted"></i>Adaptado</span>
+            </div>
+          </div>
+          <div id="result-chart" class="result-chart" aria-label="Comparativo dos perfis natural e adaptado"></div>
+        </section>
+
+        <section class="comparison-panel" aria-labelledby="variation-title">
+          <div class="chart-heading">
+            <span class="report-kicker">Movimento comportamental</span>
+            <h2 id="variation-title">Variação por fator</h2>
+          </div>
+          <div id="adaptation-chart" class="adaptation-chart" aria-label="Variação entre os perfis"></div>
+        </section>
+
+        <article class="profile-card">
+          <span id="profile-letter" class="profile-letter"></span>
+          <div>
+            <h2 id="profile-name"></h2>
+            <p id="profile-description"></p>
+          </div>
+        </article>
+
+        <section id="detailed-report" class="detailed-report" aria-label="Relatório comportamental detalhado"></section>
+
+        <button id="email-button" class="email-button" type="button">
+          <span aria-hidden="true">✉</span>
+          Enviar por email
+        </button>
+        <p id="email-feedback" class="email-feedback" role="status" aria-live="polite"></p>
+
+        <button id="pdf-button" class="pdf-button" type="button">
+          <span aria-hidden="true">↓</span>
+          Baixar relatório em PDF
+        </button>
+
+        <button id="restart-button" class="secondary-button" type="button">
+          Refazer avaliação
+        </button>
+      </section>
+    </main>
+
+    <iframe name="email-delivery-frame" class="delivery-frame" title="Envio das respostas"></iframe>
+    <script src="script.js"></script>
+  </body>
+</html>
